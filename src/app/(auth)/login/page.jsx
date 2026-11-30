@@ -1,18 +1,34 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 
 export default function LoginPage() {
-  const { register, handleSubmit, watch, formState: { errors } } = useForm();
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm();
 
-  const handleSubmitFrom = (data) => {
-    console.log(data)
+  const handleSubmitFrom = async (data) => {
+    const { email, password } = data;
+    //console.log(data);
+
+    const { data: res, error } = await authClient.signIn.email({
+      email: email,
+      password: password,
+      rememberMe: true,
+      callbackURL: "/",
+    });
+
+    console.log(res, error)
   };
 
   //console.log(errors, "err")
-//   console.log(watch("email"), "err")
-//   console.log(watch("password"), "err")
+  //   console.log(watch("email"), "err")
+  //   console.log(watch("password"), "err")
 
   return (
     <div className="min-h-screen bg-[#f3f3f3] flex flex-col text-[#403f3f]">
@@ -44,7 +60,9 @@ export default function LoginPage() {
                 placeholder="Enter your email address"
                 className="w-full bg-[#f3f3f3] text-sm text-[#403f3f] placeholder-[#9f9f9f] px-4 py-3.5 rounded-sm focus:outline-none focus:ring-1 focus:ring-emerald-400"
               />
-              {errors.email && <p className="text-red-500">{errors.email.message}</p>}
+              {errors.email && (
+                <p className="text-red-500">{errors.email.message}</p>
+              )}
             </div>
 
             {/* Password Field */}
@@ -62,7 +80,9 @@ export default function LoginPage() {
                 placeholder="Enter your password"
                 className="w-full bg-[#f3f3f3] text-sm text-[#403f3f] placeholder-[#9f9f9f] px-4 py-3.5 rounded-sm focus:outline-none focus:ring-1 focus:ring-emerald-400"
               />
-              {errors.password && <p className="text-red-500">{errors.password.message}</p>}
+              {errors.password && (
+                <p className="text-red-500">{errors.password.message}</p>
+              )}
             </div>
 
             {/* Submit Button */}

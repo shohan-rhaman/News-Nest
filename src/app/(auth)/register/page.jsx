@@ -1,16 +1,34 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 
 const RegisterPage = () => {
-    const { register, handleSubmit, watch, formState: { errors } } = useForm();
-    
-      const handleSubmitFrom = (data) => {
-        console.log(data)
-      };
-    return (
-        <div className="min-h-screen bg-[#f3f3f3] flex flex-col text-[#403f3f] ">
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm();
+
+  const handleSubmitFrom = async (data) => {
+    const { name, photo_url, email, password } = data;
+    //console.log(data);
+
+    const {data:res, error} = await authClient.signUp.email({
+      name: name, // required
+      email: email, // required
+      password: password, // required
+      image: photo_url,
+      callbackURL: "/"
+    });
+
+    console.log(res, error)
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f3f3f3] flex flex-col text-[#403f3f] ">
       {/* Main Content / Centered Login Card */}
       <main className="flex-1 flex items-center justify-center px-4 pb-16 mt-12">
         <div className="w-full max-w-135 bg-white px-8 py-12 sm:px-14 sm:py-14 rounded-sm shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
@@ -39,7 +57,9 @@ const RegisterPage = () => {
                 placeholder="Enter your email address"
                 className="w-full bg-[#f3f3f3] text-sm text-[#403f3f] placeholder-[#9f9f9f] px-4 py-3.5 rounded-sm focus:outline-none focus:ring-1 focus:ring-emerald-400"
               />
-              {errors.name && <p className="text-red-500">{errors.name.message}</p>}
+              {errors.name && (
+                <p className="text-red-500">{errors.name.message}</p>
+              )}
             </div>
 
             {/* Photo URL */}
@@ -73,7 +93,9 @@ const RegisterPage = () => {
                 placeholder="Enter your email address"
                 className="w-full bg-[#f3f3f3] text-sm text-[#403f3f] placeholder-[#9f9f9f] px-4 py-3.5 rounded-sm focus:outline-none focus:ring-1 focus:ring-emerald-400"
               />
-              {errors.email && <p className="text-red-500">{errors.email.message}</p>}
+              {errors.email && (
+                <p className="text-red-500">{errors.email.message}</p>
+              )}
             </div>
 
             {/* Password Field */}
@@ -91,7 +113,9 @@ const RegisterPage = () => {
                 placeholder="Enter your password"
                 className="w-full bg-[#f3f3f3] text-sm text-[#403f3f] placeholder-[#9f9f9f] px-4 py-3.5 rounded-sm focus:outline-none focus:ring-1 focus:ring-emerald-400"
               />
-              {errors.password && <p className="text-red-500">{errors.password.message}</p>}
+              {errors.password && (
+                <p className="text-red-500">{errors.password.message}</p>
+              )}
             </div>
 
             {/* Submit Button */}
@@ -118,7 +142,7 @@ const RegisterPage = () => {
         </div>
       </main>
     </div>
-    );
+  );
 };
 
 export default RegisterPage;
