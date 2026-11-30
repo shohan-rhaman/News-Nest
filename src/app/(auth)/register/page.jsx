@@ -2,9 +2,15 @@
 
 import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const RegisterPage = () => {
+  const [isShowPassword, setIsShowPassword] = useState(false);
+
+  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -16,15 +22,23 @@ const RegisterPage = () => {
     const { name, photo_url, email, password } = data;
     //console.log(data);
 
-    const {data:res, error} = await authClient.signUp.email({
+    const { data: res, error } = await authClient.signUp.email({
       name: name, // required
       email: email, // required
       password: password, // required
       image: photo_url,
-      callbackURL: "/"
+      callbackURL: "/",
     });
 
-    console.log(res, error)
+    if (error) {
+      console.error("Sign up failed:", error.message);
+      return;
+    }
+
+    if (res) {
+      router.push("/");
+      router.refresh();
+    }
   };
 
   return (
@@ -99,7 +113,7 @@ const RegisterPage = () => {
             </div>
 
             {/* Password Field */}
-            <div>
+            <div className="relative">
               <label
                 htmlFor="password"
                 className="block text-sm font-semibold text-[#403f3f] mb-2.5"
@@ -108,11 +122,17 @@ const RegisterPage = () => {
               </label>
               <input
                 id="password"
-                type="password"
+                type={isShowPassword ? "text" : "password"}
                 {...register("password", { required: "Password is required" })}
                 placeholder="Enter your password"
                 className="w-full bg-[#f3f3f3] text-sm text-[#403f3f] placeholder-[#9f9f9f] px-4 py-3.5 rounded-sm focus:outline-none focus:ring-1 focus:ring-emerald-400"
               />
+              <span
+                onClick={() => setIsShowPassword(!isShowPassword)}
+                className="cursor-pointer absolute top-11 right-3"
+              >
+                {isShowPassword ? <FaEye /> : <FaEyeSlash />}
+              </span>
               {errors.password && (
                 <p className="text-red-500">{errors.password.message}</p>
               )}

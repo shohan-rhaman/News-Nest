@@ -2,9 +2,13 @@
 
 import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 export default function LoginPage() {
+  const [isShowPassword, setIsShowPassword] = useState(false);
+
   const {
     register,
     handleSubmit,
@@ -23,7 +27,7 @@ export default function LoginPage() {
       callbackURL: "/",
     });
 
-    console.log(res, error)
+    console.log(res, error);
   };
 
   //console.log(errors, "err")
@@ -66,7 +70,7 @@ export default function LoginPage() {
             </div>
 
             {/* Password Field */}
-            <div>
+            <div className="relative">
               <label
                 htmlFor="password"
                 className="block text-sm font-semibold text-[#403f3f] mb-2.5"
@@ -75,11 +79,17 @@ export default function LoginPage() {
               </label>
               <input
                 id="password"
-                type="password"
+                type={isShowPassword ? "text" : "password"}
                 {...register("password", { required: "Password is required" })}
                 placeholder="Enter your password"
                 className="w-full bg-[#f3f3f3] text-sm text-[#403f3f] placeholder-[#9f9f9f] px-4 py-3.5 rounded-sm focus:outline-none focus:ring-1 focus:ring-emerald-400"
               />
+              <span
+                onClick={() => setIsShowPassword(!isShowPassword)}
+                className="cursor-pointer absolute top-11 right-3"
+              >
+                {isShowPassword ? <FaEye /> : <FaEyeSlash />}
+              </span>
               {errors.password && (
                 <p className="text-red-500">{errors.password.message}</p>
               )}
