@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { authClient } from "@/lib/auth-client";
 import React from "react";
@@ -11,6 +11,12 @@ const RightSideBar = () => {
     });
   };
 
+  const handleGithubSignIn = async()=>{
+    const data = await authClient.signIn.social({
+        provider: "github"
+    })
+  }
+
   return (
     <div>
       <div
@@ -20,7 +26,10 @@ const RightSideBar = () => {
         <FaGoogle />
         Login With Google
       </div>
-      <div className="flex items-center gap-4 btn border-gray-300 text-black-500 mt-2">
+      <div
+        className="flex items-center gap-4 btn border-gray-300 text-black-500 mt-2"
+        onClick={handleGithubSignIn}
+      >
         <FaGithub />
         Login With Github
       </div>
